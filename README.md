@@ -3,55 +3,69 @@
 
 **Data & Systems Engineering · ETSIT-UPM**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
-![Generative AI](https://img.shields.io/badge/Generative_AI-8B5CF6?style=flat-square)
-![Groq API](https://img.shields.io/badge/Groq_API-F55036?style=flat-square)
+![Python](https://img.shields.io/badge/Python-527FA6?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-424B57?style=for-the-badge&logo=flask&logoColor=white)
+![Generative AI](https://img.shields.io/badge/Generative_AI-A18BC4?style=for-the-badge)
+![Groq API](https://img.shields.io/badge/Groq_API-DB927B?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-D5A08B?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-7E9DBF?style=for-the-badge&logo=css&logoColor=white)
 
 ## Overview
 
-Collaborative academic project focused on the development of an intelligent web application that integrates Large Language Models (LLMs) to provide personalised nutritional recommendations.
+Collaborative academic project focused on the integration of Generative Artificial Intelligence into web applications.
 
-The application uses Python, Flask and the Groq API to generate nutrition plans adapted to each user's lifestyle, physical activity and dietary preferences.
+The application uses Python, Flask and the Groq API to generate personalised nutritional recommendations based on the user's age, physical activity, food preferences and dietary restrictions.
+
+The main objective is to explore how Large Language Models (LLMs) can be integrated into web applications to develop intelligent and personalised solutions.
 
 ## Project workflow
 
-### 01 — User Data Collection
+### 📁 01 — User Profile
 
-Interactive web interface designed to collect relevant user information:
+Collection of user information through an interactive web interface, including:
 
 - Age.
 - Physical activity level.
 - Food preferences.
 - Dietary restrictions.
 
-`HTML` `CSS` `User Input`
+![HTML](https://img.shields.io/badge/HTML-B39BC8?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-B39BC8?style=flat-square&logo=css&logoColor=white)
+![User Input](https://img.shields.io/badge/User_Input-B39BC8?style=flat-square)
 
-### 02 — Artificial Intelligence Integration
+### 📁 02 — AI Integration
 
-The collected information is processed by the Flask backend and transformed into a structured prompt. The Groq API connects the application to a Large Language Model to generate personalised responses.
+The collected information is processed by the Flask backend and transformed into a structured prompt.
 
-`Python` `Groq API` `LLM` `Prompt Engineering`
+The application connects to a Large Language Model through the Groq API to generate nutritional recommendations adapted to the user's profile.
 
-### 03 — Personalised Nutrition Recommendations
+![Python](https://img.shields.io/badge/Python-7E9DBF?style=flat-square&logo=python&logoColor=white)
+![Groq API](https://img.shields.io/badge/Groq_API-7E9DBF?style=flat-square)
+![LLM](https://img.shields.io/badge/LLM-7E9DBF?style=flat-square)
+![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-7E9DBF?style=flat-square)
 
-The application generates and displays nutritional suggestions adapted to the user's profile, including:
+### 📁 03 — Personalised Nutrition Plan
+
+Generation and presentation of personalised nutritional suggestions, including:
 
 - Estimated daily calorie requirements.
 - Macronutrient distribution.
 - Personalised daily meal plans.
+- Dietary alternatives.
+- Activity-based recommendations.
 - Healthy snack suggestions.
-- Alternative food options.
-- Recommendations based on physical activity.
 
-`Flask` `Generative AI` `Dynamic Content`
+![Flask](https://img.shields.io/badge/Flask-8EAD95?style=flat-square&logo=flask&logoColor=white)
+![Generative AI](https://img.shields.io/badge/Generative_AI-8EAD95?style=flat-square)
+![Markdown](https://img.shields.io/badge/Markdown-8EAD95?style=flat-square&logo=markdown&logoColor=white)
+![Dynamic Content](https://img.shields.io/badge/Dynamic_Content-8EAD95?style=flat-square)
 
 ## Project structure
 
 | File | Description |
 | --- | --- |
-| `app.py` | Backend logic and AI model integration. |
-| `templates/index.html` | Web interface and visual design. |
+| `app.py` | Backend application and AI integration. |
+| `templates/index.html` | User interface and visual design. |
 | `requirements.txt` | Required Python dependencies. |
 | `README.md` | Project documentation. |
 
@@ -70,7 +84,7 @@ cd Flask-AI-Nutrition-Assistant
 python -m venv venv
 ```
 
-Activate the environment:
+Activate the virtual environment:
 
 **Windows**
 
@@ -90,17 +104,17 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Groq API
+### 4. Configure the API key
 
-Obtain an API key from the [Groq Console](https://console.groq.com/keys).
+Obtain your own API key from the [Groq Console](https://console.groq.com/keys).
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the root directory and add your API key:
 
 ```env
 GROQ_API_KEY=your_api_key_here
 ```
 
-**Important:** Never share your API key or upload your `.env` file to GitHub.
+> Keep your API key private. The `.env` file must never be uploaded to GitHub.
 
 ### 5. Run the application
 
@@ -108,26 +122,32 @@ GROQ_API_KEY=your_api_key_here
 python app.py
 ```
 
-Open the following URL in your browser:
+Open the application in your browser:
 
-http://127.0.0.1:5000
+[http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 ## Technologies
 
-- **Backend:** Python, Flask.
-- **Frontend:** HTML, CSS.
-- **Artificial Intelligence:** LLMs, Generative AI.
-- **API Integration:** Groq API.
-- **Environment Management:** Python-dotenv.
+| Category | Technologies |
+| --- | --- |
+| Backend | Python · Flask |
+| Frontend | HTML · CSS |
+| Artificial Intelligence | Generative AI · LLMs |
+| API Integration | Groq API |
+| AI Interaction | Prompt Engineering |
+| Environment Management | Python-dotenv |
 
 ## Learning objectives
 
 - Integration of Large Language Models into web applications.
-- Backend development with Python and Flask.
-- External API integration.
-- Prompt engineering and response generation.
+- Backend development using Python and Flask.
+- External API integration and management.
+- Prompt engineering and AI-generated responses.
 - Development of personalised AI-powered solutions.
+- Design of interactive web interfaces.
 
 ---
 
-*Academic project developed for educational purposes at the Universidad Politécnica de Madrid (UPM). AI-generated nutritional recommendations are not a substitute for professional dietary or medical advice.*
+**Universidad Politécnica de Madrid · ETSIT**
+
+*Academic project developed for educational purposes. AI-generated nutritional recommendations do not replace professional medical or dietary advice.*
