@@ -1,100 +1,133 @@
-# Ejemplo con PYTHON FLASK e integración de LLM mediante el API de GROQ
 
+# AI Nutrition Assistant
 
-## 1. Objetivo
+**Data & Systems Engineering · ETSIT-UPM**
 
-- Aprender una integración sencilla de un LLM en una aplicación web
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Generative AI](https://img.shields.io/badge/Generative_AI-8B5CF6?style=flat-square)
+![Groq API](https://img.shields.io/badge/Groq_API-F55036?style=flat-square)
 
-## 2. Descripción
-La aplicación web es un sistema de recomendación de libros con la siguiente interfaz de usuario:
-- ![image](https://github.com/user-attachments/assets/04e4bf67-fa14-4fc1-ae83-f0990f6aba6e)
+## Overview
 
-El usuario selecciona "Género Literario", su "Autor Favorito", "Libros Leídos Recientemente" y su "Nivel de Lectura" y al pulsar en "Obtener recomendación" se llama al servidor y éste usa el API de GROQ para lanzarle un prompt, obtener una respuesta del LLM y mostrársela al usuario.
+Collaborative academic project focused on the development of an intelligent web application that integrates Large Language Models (LLMs) to provide personalised nutritional recommendations.
 
-## 3. Estructura de la aplicación
+The application uses Python, Flask and the Groq API to generate nutrition plans adapted to each user's lifestyle, physical activity and dietary preferences.
 
-La aplicación sigue un patrón MVC. Modelo, Vista y Controlador. 
+## Project workflow
 
-Esta aplicación no tiene **modelo**, que sería la representación de la información en la base de datos. En este caso por sencillez no guardamos nada de forma persistente.
+### 01 — User Data Collection
 
-La **vista** es una interfaz web basada en HTML y CSS que permite seleccionar los parámetros deseados y mandarlos al servidor.
+Interactive web interface designed to collect relevant user information:
 
-El **controlador** ejecuta acciones o la lógica de la aplicación. Se encuentra en el fichero app.py donde se puede ver que hay dos rutas un GET sobre "/" y un POST sobre "/recommend"
+- Age.
+- Physical activity level.
+- Food preferences.
+- Dietary restrictions.
 
-## 4. Descargar e instalar el código del proyecto
+`HTML` `CSS` `User Input`
 
-Abra un terminal en su ordenador y siga los siguientes pasos.
+### 02 — Artificial Intelligence Integration
 
-Clone el repositoro de GitHub
-```
-git clone https://github.com/ging-moocs/MOOC_LLMs_mod2_ejemplo.git
-```
+The collected information is processed by the Flask backend and transformed into a structured prompt. The Groq API connects the application to a Large Language Model to generate personalised responses.
 
-Navegue a través de un terminal a la carpeta MOOC_LLMs_mod2_ejemplo.
-```
-cd MOOC_LLMs_mod2_ejemplo
-```
+`Python` `Groq API` `LLM` `Prompt Engineering`
 
-Una vez dentro de la carpeta, se instalan las dependencias. Para ello debe crear un virtual environment de la siguiente manera:
+### 03 — Personalised Nutrition Recommendations
 
-```
-[LINUX/MAC] > python3 -m venv venv
-[WINDOWS] > py.exe -m venv venv
-```
+The application generates and displays nutritional suggestions adapted to the user's profile, including:
 
-Si no tiene instalado venv, Lo puede instalar de la siguiente manera:
+- Estimated daily calorie requirements.
+- Macronutrient distribution.
+- Personalised daily meal plans.
+- Healthy snack suggestions.
+- Alternative food options.
+- Recommendations based on physical activity.
 
-```
-[LINUX/MAC] > python3 -m pip install --user virtualenv
-[WINDOWS] > py.exe -m pip install --user virtualenv
-```
+`Flask` `Generative AI` `Dynamic Content`
 
-Una vez creado el virtual environment lo activamos para poder instalar las dependencias:
+## Project structure
 
-```
-[LINUX/MAC] > source venv/bin/activate
-[WINDOWS] > .\venv\Scripts\activate
-```
+| File | Description |
+| --- | --- |
+| `app.py` | Backend logic and AI model integration. |
+| `templates/index.html` | Web interface and visual design. |
+| `requirements.txt` | Required Python dependencies. |
+| `README.md` | Project documentation. |
 
-Instalamos las dependencias con pip:
+## Getting started
 
-```
-pip3 install -r requirements.txt 
-```
+### 1. Clone the repository
 
-Tenemos que crear un fichero ".env" con el contenido del token de GROQ (sustituyendo XXXXX por tu API key de https://console.groq.com/keys):
-```
-GROQ_API_KEY=XXXXX
+```bash
+git clone https://github.com/alejandracostag/Flask-AI-Nutrition-Assistant.git
+cd Flask-AI-Nutrition-Assistant
 ```
 
+### 2. Create a virtual environment
 
-Ejecutamos la aplicación:
-```
-[LINUX/MAC] > python3 app.py
-[WINDOWS] > py.exe app.py
-```
-
-Abra un navegador y vaya a la url "http://localhost:5000" para ver la aplicación.
-
-**Si el modelo que se desea utilizar ya no está en Groq (deprecated), cámbialo por algún modelo que sí esté disponible:**
-
-![Error al cargar la imagen](imgs/deprecated.png)
-
-```
-        completion = client.chat.completions.create(
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],
-            model="mistral-saba-24b", # modelo a utilizar
-            temperature=0.7,
-            max_tokens=1000,
-        )
+```bash
+python -m venv venv
 ```
 
-La lista de modelos disponibles puede consultarse en el Playground de grok:
+Activate the environment:
 
-![Error al cargar la imagen](imgs/playground.png)
+**Windows**
 
+```bash
+.\venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the Groq API
+
+Obtain an API key from the [Groq Console](https://console.groq.com/keys).
+
+Create a `.env` file in the root directory:
+
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+**Important:** Never share your API key or upload your `.env` file to GitHub.
+
+### 5. Run the application
+
+```bash
+python app.py
+```
+
+Open the following URL in your browser:
+
+http://127.0.0.1:5000
+
+## Technologies
+
+- **Backend:** Python, Flask.
+- **Frontend:** HTML, CSS.
+- **Artificial Intelligence:** LLMs, Generative AI.
+- **API Integration:** Groq API.
+- **Environment Management:** Python-dotenv.
+
+## Learning objectives
+
+- Integration of Large Language Models into web applications.
+- Backend development with Python and Flask.
+- External API integration.
+- Prompt engineering and response generation.
+- Development of personalised AI-powered solutions.
+
+---
+
+*Academic project developed for educational purposes at the Universidad Politécnica de Madrid (UPM). AI-generated nutritional recommendations are not a substitute for professional dietary or medical advice.*
