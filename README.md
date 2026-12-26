@@ -18,6 +18,12 @@ The application uses Python, Flask and the Groq API to generate personalised nut
 
 The main objective is to explore how Large Language Models (LLMs) can be integrated into web applications to develop intelligent and personalised solutions.
 
+## Application Preview
+
+<p align="center">
+  <img src="nutrition-preview.webp" alt="AI Nutrition Assistant Interface" width="800">
+</p>
+
 ## Project workflow
 
 ### 📁 01 — User Profile
